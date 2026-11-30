@@ -129,6 +129,7 @@
     \map{ \step[fieldsource=entrykey, match={otto_differentiable_2020}, final] \step[fieldset=shortjournal, fieldvalue={ICLR}] }
     \map{ \step[fieldsource=entrykey, match={schulman2017ppo}, final] \step[fieldset=shortjournal, fieldvalue={CoRR}] }
     \map{ \step[fieldsource=entrykey, match={haarnojaZAL18}, final] \step[fieldset=shortjournal, fieldvalue={PMLR}] }
+    \map{ \step[fieldsource=entrykey, match={cosio_lissen_2026}, final] \step[fieldset=shortjournal, fieldvalue={RO-MAN}] }
   }
 }
 
@@ -802,8 +803,6 @@
             \pause
         \item In practice
             \pause
-            \pause
-            \pause
         \item Heuristic\\
             - Horizon shortening (HS)\\
             - $N:=\lceil N/2\rceil$
@@ -813,24 +812,19 @@
             \resizebox{4cm}{!}{\input{schema/frp.tex}}
         \end{textblock*}
     }
-    \only<5-7>{
+    \only<5>{
         \begin{textblock*}{10cm}(8.5cm,2cm)
             \includegraphics[height=3cm, trim=0.4\wd\fstimg{} 0.25\ht\fstimg{} 0.2\wd\fstimg{} 0.25\ht\fstimg{}, clip]{imgs/FRP2.png}
         \end{textblock*}
         \begin{textblock*}{10cm}(8.5cm,5.1cm)
             \includegraphics[height=3cm, trim=0.4\wd\sndimg{} 0.25\ht\sndimg{} 0.2\wd\sndimg{} 0.25\ht\sndimg{}, clip]{imgs/FRP3.png}
         \end{textblock*}
-    }
-    \only<6-7>{
         \begin{textblock*}{3cm}(13cm,4cm)
             $N$\\
             $T$\\
             $d_{\V{p}\V{p}_c}$\\
             $\dot{\V{p}}_c$\\
         \end{textblock*}
-
-    }
-    \only<7>{
         \begin{textblock*}{5cm}(13.4cm,3.8cm)
             \begin{tikzpicture}
                 \draw[ultra thick] (0,2) -- (0.4, 2) -- (0.4, -0.1) -- (0, -0.1);
@@ -842,7 +836,7 @@
         \end{textblock*}
 
     }
-    \only<8-12>{
+    \only<6-10>{
         \begin{textblock*}{5cm}(5.2cm,5.5cm)
             \begin{tikzpicture}
                 \useasboundingbox (-0.5,-0.5) rectangle (2.8, 1.2);
@@ -851,15 +845,15 @@
                 \coordinate (c1) at (2.8, 0.8);
                 \coordinate (c2) at (2.8, -0.6);
 
-                \fill<8>[mygreen] (agent0) circle (0.3);
-                \draw<8>[thick] (agent0) -- (agent) -- ([xshift=4mm, yshift=-1mm]agent) -- ([xshift=5mm, yshift=-2mm]agent);
-                \fill<9->[mygreen] (agent) circle (0.3);
+                \fill<6>[mygreen] (agent0) circle (0.3);
+                \draw<6>[thick] (agent0) -- (agent) -- ([xshift=4mm, yshift=-1mm]agent) -- ([xshift=5mm, yshift=-2mm]agent);
+                \fill<7->[mygreen] (agent) circle (0.3);
 
 
                 \draw[mygreen, thick] (2.9, -0.1) -- (3.1, 0.1);
                 \draw[mygreen, thick] (3.1, -0.1) -- (2.9, 0.1);
 
-                \visible<8>{
+                \visible<6>{
                 \fill[myred] (c1) circle (0.3);
                 \fill[myred] (c2) circle (0.3);
                 \draw[->, myred, ultra thick] (c1) -- ([xshift=-6mm, yshift=-1.5mm]c1);
@@ -871,7 +865,7 @@
                 \fill[myred, fill opacity=0.3] ([xshift=-18mm, yshift=-4.5mm]c1) circle (0.3);
                 \fill[myred, fill opacity=0.3] ([xshift=-18mm]c2) circle (0.3);
                 }
-                \visible<9>{
+                \visible<7>{
                 \coordinate (c1) at (2.2, 0.6);
                 \coordinate (c2) at (2.2, -0.6);
                 \fill[myred] (c1) circle (0.3);
@@ -885,7 +879,7 @@
                 \fill[myred, fill opacity=0.3] ([xshift=-18mm, yshift=-4.5mm]c1) circle (0.3);
                 \fill[myred, fill opacity=0.3] ([xshift=-18mm]c2) circle (0.3);
                 }
-                \draw<9>[thick] (agent) -- ([xshift=4mm, yshift=-1mm]agent) -- ([xshift=5mm, yshift=-2mm]agent);
+                \draw<7>[thick] (agent) -- ([xshift=4mm, yshift=-1mm]agent) -- ([xshift=5mm, yshift=-2mm]agent);
                 \visible<10->{
                 \coordinate (c1) at (2.2, 0.6);
                 \coordinate (c2) at (2.2, -0.6);
@@ -898,10 +892,10 @@
                 \fill[myred, fill opacity=0.7] ([xshift=-6mm]c2) circle (0.3);
                 \fill[myred, fill opacity=0.5] ([xshift=-12mm]c2) circle (0.3);
                 }
-                \draw<11->[thick] (agent) -- ([xshift=2mm, yshift=4mm]agent) -- ([xshift=4mm, yshift=7mm]agent);
+                \draw<9->[thick] (agent) -- ([xshift=2mm, yshift=4mm]agent) -- ([xshift=4mm, yshift=7mm]agent);
             \end{tikzpicture}
         \end{textblock*}
-        \only<12>{
+        \only<10>{
             \begin{textblock*}{8cm}(9cm,4cm)
                 \centering
                 % $a_{max}=1m/s^2$\\
@@ -974,7 +968,8 @@
             - slow, not real-time\\
             - initial guess $\bar{\V{p}}=\V{p}_0$\\
             \pause
-            \hspace{3mm}$\rightarrow$ Rapidly-exploring random tree (RRT)
+            \hspace{3mm}$\rightarrow$ Rapidly-exploring random tree (RRT)\\
+            \hspace{8mm}[\cite{cosio_lissen_2026}]
     \end{itemize}
     \only<1>{
         \begin{textblock*}{6cm}(6cm, 1cm)
@@ -1079,7 +1074,7 @@
     \begin{itemize}
         \item Passive motion safety\\
             \pause
-            - Braking trajectories $\dot{\V{p}}:=0$
+            - Braking trajectories $\dot{\V{p}}_N:=0$
             \pause
             \pause
             \pause
@@ -1291,7 +1286,7 @@
         \item Policy gradient\\
         \hspace{2mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$\\
         \pause
-        \hspace{2mm}$\rightarrow\V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$\\
+        \hspace{2mm}$\V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$\\
         \pause
         \item Gradient\\
             \hspace{2mm}$\nabla_{\V{\theta}}G(\V{\theta})=\nabla_{\V{\theta}} \int p_{\V{\theta}}(\tau) \sum\limits_{t} \gamma^t  \mathcal{R}(\V{s}_{t},\V{a}_{t})d\V{\tau}$
