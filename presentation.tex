@@ -698,9 +698,8 @@
         \item Control\\
             - velocity and acceleration\\
             \pause
+            \pause
             - linearization
-            \pause
-            \pause
             \pause
             \pause
             \pause
@@ -722,12 +721,12 @@
             \resizebox{3.6cm}{!}{\input{schema/mpc_schema_constraint.tex}}
         \end{textblock*}
     }
-    \only<2-8>{
+    \only<2-7>{
         \begin{textblock*}{5cm}(6.8cm,1.5cm)
             \resizebox{4.5cm}{!}{\input{schema/lin_control_const.tex}}
         \end{textblock*}
     }
-    \only<6-8>{
+    \only<6-7>{
         \begin{textblock*}{8cm}(10.62cm,2.65cm)
             \begin{tikzpicture}
                 \draw[->, black, thick] (0, 0) to[bend left=20] (1,0);
@@ -735,37 +734,35 @@
             $y<m_ix+b_i\Leftrightarrow y - m_ix < b_i$
         \end{textblock*}
     }
-    \only<7-8>{
+    \only<7>{
         \begin{textblock*}{5cm}(12.6cm,3.2cm)
             $\M{M}_{i}\dot{P} < B_{i}$\\
             $\M{M}_{i}=\begin{bmatrix}-\M{I}_Nm_i \: \vert \: \M{I}_N\end{bmatrix}$\\
             $B_{i}=\T{\begin{bmatrix}b_{i}, \dots b_{i}\end{bmatrix}}$
         \end{textblock*}
-    }
-    \only<8>{
         \begin{textblock*}{5cm}(12.6cm,5.2cm)
             $\M{M}_{i}\ddot{P} < B_{i}$\\
             $\M{M}_{i}\M{M}_{\ddot{P}\dot{P}}\dot{P} < B_{i}$\\
         \end{textblock*}
     }
-    \only<10-12>{
+    \only<9-11>{
         \begin{textblock*}{5cm}(6.5cm,4.5cm)
             $\hat{\V{u}}_{c_j}(\V{p} - \V{p}_{c_j})\geq d $\\
             \vspace{2mm}
             $\hat{\V{u}}_{c_j}=\dfrac{\V{p} - \V{p}_{c_j}}{\vert\vert \V{p} - \V{p}_{c_j}\vert\vert}$\\
         \end{textblock*}
     }
-    \only<11-12>{
+    \only<10-11>{
         \begin{textblock*}{9cm}(10cm,2.7cm)
             \resizebox{6cm}{!}{\input{schema/collision_avoidance.tex}}
         \end{textblock*}
     }
-    \only<12>{
+    \only<11>{
         \begin{textblock*}{5cm}(6.3cm,6.3cm)
             \textcolor{orange}{$\hat{\V{u}}_{c_j,k}=\dfrac{\bar{\V{p}}_k - \V{p}_{c_j,k}}{\vert\vert \bar{\V{p}}_k - \V{p}_{c_j,k}\vert\vert}$}
         \end{textblock*}
     }
-    \only<13-14>{
+    \only<12-13>{
         \begin{textblock*}{9cm}(7cm,3.5cm)
             \begin{tikzpicture}
                 \node at (0.54,1.8) {Collision};
@@ -783,7 +780,7 @@
             \end{tikzpicture}
         \end{textblock*}
     }
-    \only<14>{
+    \only<13>{
         \begin{textblock*}{9cm}(12.5cm,3.5cm)
             $\dot{P}=\begin{bmatrix}\dot{x}_1 \\\vdots \\\dot{x}_{N-1} \\\dot{y}_1 \\\vdots \\\dot{y}_{N-1}\end{bmatrix}\in\mathbb{R}^{2(N-1)}$\\
         \end{textblock*}
