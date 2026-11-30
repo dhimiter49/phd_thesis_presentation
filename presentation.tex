@@ -221,7 +221,7 @@
             \draw[ultra thick] (4.47, -4) -- (6.97, -1.5);
             \draw[ultra thick, mygreen] (8.2, -1.8) -- (8.4, -2); % goal
             \draw[ultra thick, mygreen] (8.1, -2.05) -- (8.5, -1.75); % goal
-            \draw<3->[->, ultra thick, mygreen] ([xshift=6mm, yshift=-7mm]env.center) to[bend right=30] (8.3, -2);
+            \draw<2->[->, ultra thick, mygreen] ([xshift=6mm, yshift=-7mm]env.center) to[bend right=30] (8.3, -2);
 
             \draw[ultra thick, mygreen] (4.47, -4.5) -- (9.47, -4.5) -- (9.47, -1.5) -- (4.47, -1.5) -- cycle;
             \fill[black!8] (4.5, -3.94) -- (6.91, -1.53) -- (4.5, -1.53) -- cycle;
@@ -230,9 +230,9 @@
             \node[anchor=east] at ([xshift=2cm]env.center) {\reflectbox{\includegraphics[height=1.2cm]{imgs/walking.png}}};
             \node[anchor=east] at ([xshift=0.45cm, yshift=0.8cm]env.center) {\includegraphics[height=1.2cm]{imgs/walking.png}};
 
-            \draw<4->[ultra thick, myred] ([xshift=1mm, yshift=-7mm]env.center) -- ([xshift=-8mm, yshift=-4.5mm]env.center);
-            \draw<4->[ultra thick, myred] ([xshift=6mm, yshift=-7.5mm]env.center) -- ([xshift=14mm, yshift=-4mm]env.center);
-            \draw<4->[ultra thick, myred] ([xshift=1mm, yshift=-7mm]env.center) -- ([yshift=1mm]env.center);
+            \draw<3->[ultra thick, myred] ([xshift=1mm, yshift=-7mm]env.center) -- ([xshift=-8mm, yshift=-4.5mm]env.center);
+            \draw<3->[ultra thick, myred] ([xshift=6mm, yshift=-7.5mm]env.center) -- ([xshift=14mm, yshift=-4mm]env.center);
+            \draw<3->[ultra thick, myred] ([xshift=1mm, yshift=-7mm]env.center) -- ([yshift=1mm]env.center);
         \end{tikzpicture}
     \end{textblock*}
     \begin{textblock*}{7cm}(8cm,5.2cm)
@@ -1259,8 +1259,8 @@
             - trajectory $\V{y}\in\mathbb{R}^2$
             \pause
         \item Control\\
-            - PD-controller\\
-            - velocity $\dot{\V{p}}_t$\\
+            % - PD-controller $K_p\Delta \V{p} +K_d\Delta \dot{\V{p}}$\\
+            % - velocity $\dot{\V{p}}_t$\\
             - MPC $\min\limits_{\dot{P}}\dfrac{1}{2}\left\vert\left\vert P - P^{ref}\right\vert\right\vert^2$
             \pause
         \item Process\\
@@ -1291,7 +1291,7 @@
         \item Policy gradient\\
         \hspace{2mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$\\
         \pause
-        \hspace{2mm}$\rightarrow\nabla_{\V{\theta}}G(\V{\theta}), \;\; \V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$\\
+        \hspace{2mm}$\rightarrow\V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$\\
         \pause
         \item Gradient\\
             \hspace{2mm}$\nabla_{\V{\theta}}G(\V{\theta})=\nabla_{\V{\theta}} \int p_{\V{\theta}}(\tau) \sum\limits_{t} \gamma^t  \mathcal{R}(\V{s}_{t},\V{a}_{t})d\V{\tau}$
@@ -1308,7 +1308,7 @@
             \resizebox{6.2cm}{!}{\input{schema/fcn.tex}}
         \end{textblock*}
     }
-    \only<3->{
+    \only<4->{
         \begin{textblock*}{12cm}(8.3cm,5.2cm)
             \centering
             \resizebox{5.2cm}{!}{\input{schema/trust_region.tex}}
