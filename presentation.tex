@@ -1423,12 +1423,40 @@
 
 \subsection{Subsection 4.3}
 \begin{frame}[label=res_const]{Results - Constant Crowd}
-    \only<1>{
+    \only<1-7>{
         \begin{textblock*}{10cm}(1.5cm,2cm)
             \resizebox{14cm}{!}{\input{graphs/plot_prodmp_const.pgf}}
         \end{textblock*}
     }
-    \only<2>{
+    \only<2-7>{
+        \begin{textblock*}{10cm}(1.5cm,2cm)
+            \begin{tikzpicture}
+                \path[use as bounding box] (0,0.2) rectangle (14,-5);% <- locks the picture position: KEEP this line
+                % ==== TEMPORARY GUIDELINE GRID: delete the 6 lines below once the vectors are placed ====
+                % \draw[black!25, very thin] (0,0) grid[step=0.5] (14,-5);
+                % \draw[black!60, thin]      (0,0) grid[step=1]  (14,-5);
+                % \foreach \x in {1,...,14} \node[anchor=north, font=\tiny, text=black!75] at (\x,0)    {\x};
+                % \foreach \y in {1,...,5}  \node[anchor=west,  font=\tiny, text=black!75] at (0.05,-\y) {-\y};
+                % \node[anchor=north west, font=\tiny, text=black!75] at (0.05,-0.05) {(0,0)};
+                % ====================================================================================
+                \draw<2>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (12.98, -0.5) -- (12.98, -2.08);
+                \draw<2>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (13.48, -2.05) -- (13.48, -2.65);
+
+                \draw<3>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (12.8, -0.4) -- (13.2, -2);
+                \draw<3>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (12.98, -2.08) -- (13.48, -2.65);
+
+                \draw<4,5>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (1.75, -1) -- (2.38, -0.3);
+                \draw<4,5>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (4.6, -1.65) -- (5.25, -0.9);
+
+                \draw<5>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (4.3, -1.05) -- (4.3, -0.7);
+
+                \draw<6>[-{Stealth[scale=0.6]}, myred, ultra thick] (7.5, -1.9) -- (7.5, -2.3);
+
+                \draw<7>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (10.75, -0.65) -- (10.75, -1.08);
+            \end{tikzpicture}
+        \end{textblock*}
+    }
+    \only<8>{
         \begin{textblock*}{6cm}(0.5cm, 1.8cm)
             \centering
             MPC\\
@@ -1482,19 +1510,64 @@
     % }
 \end{frame}
 
-\begin{frame}{Results - ORCA Crowd}
-    \only<1>{
+\begin{frame}[label=res_orca]{Results - ORCA Crowd}
+    \only<1->{
     \begin{textblock*}{10cm}(1.5cm,2cm)
         \resizebox{14cm}{!}{\input{graphs/plot_prodmp_orca.pgf}}
     \end{textblock*}
     }
+    \only<2->{
+        \begin{textblock*}{10cm}(1.5cm,2cm)
+            \begin{tikzpicture}
+                \path[use as bounding box] (0,0.2) rectangle (14,-5);% <- locks the picture position: KEEP this line
+                % ==== TEMPORARY GUIDELINE GRID: delete the 6 lines below once the vectors are placed ====
+                % \draw[black!25, very thin] (0,0) grid[step=0.5] (14,-5);
+                % \draw[black!60, thin]      (0,0) grid[step=1]  (14,-5);
+                % \foreach \x in {1,...,14} \node[anchor=north, font=\tiny, text=black!75] at (\x,0)    {\x};
+                % \foreach \y in {1,...,5}  \node[anchor=west,  font=\tiny, text=black!75] at (0.05,-\y) {-\y};
+                % \node[anchor=north west, font=\tiny, text=black!75] at (0.05,-0.05) {(0,0)};
+                % ====================================================================================
+                \draw<2>[-{Stealth[scale=0.6]}, myred, ultra thick] (0, -0.5) -- (0.7, -0.5);
+
+                \draw<3>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (1.4, -2.45) -- (1.4, -0.6);
+                \draw<3>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (2.1, -2.1) -- (2.1, -0.5);
+
+                \draw<4>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (4.4, -1.25) -- (5.15, -0.65);
+                \draw<4>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (4.25, -0.8) -- (4.25, -0.45);
+
+                \draw<5>[thick] (6, -1.9) -- (8.5, -1.9);
+
+                \draw<6>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (11.7, -1.1) -- (11.3, -1.1);
+            \end{tikzpicture}
+        \end{textblock*}
+    }
 \end{frame}
 
-\begin{frame}{Results - Heterogeneous Crowd}
-    \only<1>{
+\begin{frame}[label=res_heter]{Results - Heterogeneous Crowd}
+    \only<1->{
     \begin{textblock*}{10cm}(1.5cm,2cm)
         \resizebox{14cm}{!}{\input{graphs/plot_prodmp_inhom_snd.pgf}}
     \end{textblock*}
+    }
+    \only<2->{
+        \begin{textblock*}{10cm}(1.5cm,2cm)
+            \begin{tikzpicture}
+                \path[use as bounding box] (0,0.2) rectangle (14,-5);% <- locks the picture position: KEEP this line
+                % ==== TEMPORARY GUIDELINE GRID: delete the 6 lines below once the vectors are placed ====
+                % \draw[black!25, very thin] (0,0) grid[step=0.5] (14,-5);
+                % \draw[black!60, thin]      (0,0) grid[step=1]  (14,-5);
+                % \foreach \x in {1,...,14} \node[anchor=north, font=\tiny, text=black!75] at (\x,0)    {\x};
+                % \foreach \y in {1,...,5}  \node[anchor=west,  font=\tiny, text=black!75] at (0.05,-\y) {-\y};
+                % \node[anchor=north west, font=\tiny, text=black!75] at (0.05,-0.05) {(0,0)};
+                % ====================================================================================
+                \draw<2>[-{Stealth[scale=0.6]}, myred, ultra thick] (1.8, -1.9) -- (1.8, -0.9);
+                \draw<2>[-{Stealth[scale=0.6]}, myred, ultra thick] (5.87, -1.5) -- (5.87, -2.32);
+
+                \draw<3>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (4, -0.68) -- (4, -0.35);
+
+                \draw<4>[-{Stealth[scale=0.6]}, mygreen, ultra thick] (8.95, -0.7) -- (8.95, -1.16);
+            \end{tikzpicture}
+        \end{textblock*}
     }
 \end{frame}
 
