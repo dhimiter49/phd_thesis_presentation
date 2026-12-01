@@ -1364,7 +1364,7 @@
         \item Policy gradient\\
         \hspace{2mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$\\
         \pause
-        \hspace{2mm}$\V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$\\
+        \hspace{2mm}$\V{\theta} \leftarrow \V{\theta} + \eta \nabla_{\V{\theta}}G(\V{\theta})$\\
         \pause
         \item Gradient\\
             \hspace{2mm}$\nabla_{\V{\theta}}G(\V{\theta})=\nabla_{\V{\theta}} \int p_{\V{\theta}}(\tau) \sum\limits_{t} \gamma^t  \mathcal{R}(\V{s}_{t},\V{a}_{t})d\V{\tau}$
@@ -1937,7 +1937,7 @@
             \pause
             \pause
             \vspace{1.2cm}
-        \item Update $\V{\theta} \leftarrow \V{\theta} + \alpha \nabla_{\V{\theta}}G(\V{\theta})$
+        \item Update $\V{\theta} \leftarrow \V{\theta} + \eta \nabla_{\V{\theta}}G(\V{\theta})$
     \end{itemize}
     \only<1->{
         \begin{textblock*}{12cm}(6.5cm,1.5cm)
