@@ -1,0 +1,15 @@
+\begin{tikzpicture}[every node/.append style={align=center, ultra thick},
+    L/.style = {draw, black, line width=1, -{Stealth[scale=2,length=3,width=3]}},
+    R/.style = {draw, black, line width=2, -{stealth[scale=2]}, to path={|- (\tikztotarget)}},
+    G/.style = {draw, black, line width=1}]
+    \node[rectangle, minimum height=0.8cm, rounded corners=4pt, minimum width=1.5cm, draw=black] (rl) at (0, 0) {RL};
+    \node[rectangle, minimum height=0.8cm, rounded corners=4pt, minimum width=1.5cm, draw=black] (sys) at (-1.5, -2) {System};
+    \node[rectangle, minimum height=0.8cm, rounded corners=4pt, minimum width=1.5cm, draw=black] (mpc) at (1.5, -2) {MPC};
+    \coordinate[right = 2.8 of mpc.west] (context_mid) {};
+    \coordinate[left = 2.8 of sys.east] (context_mid_) {};
+    \draw[->, -{stealth[scale=2]}, black, line width=2] (rl) -| (context_mid) node {} node[right, pos=0.64] {$\V{a}$} -- (mpc) ;
+    \draw[->, -{stealth[scale=2]}, black, line width=2] (mpc) -- (sys) node[above, pos=0.5] {$\V{a}_s$};
+    \draw[->, -{stealth[scale=2]}, black, line width=2] (sys) -- (context_mid_) |- (rl) node[left, pos=0.36] {$\V{s}$} node[pos=0.75] {};
+    \draw[dashed] (-4, -3) rectangle (4, -1);
+    \node (txt) at (2, -2.75) {Safety system $f_s(x,a)$};
+\end{tikzpicture}

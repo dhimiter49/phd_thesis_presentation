@@ -455,16 +455,17 @@
     %        \includegraphics[height=3cm]{imgs/actor_critic_mpc.png}\\
     %     }
     % \end{textblock*}
-    \begin{textblock*}{7cm}(8.5cm,2.5cm)
+    \begin{textblock*}{7cm}(7cm,2.2cm)
         \visible<3>{
         \centering
-           \includegraphics[width=7cm]{imgs/hybrid_filter_.png}\\
+           % \includegraphics[width=7cm]{imgs/hybrid_filter_.png}
+           \resizebox{7cm}{!}{\input{schema/hybrid_safety_filter.tex}}
         }
     \end{textblock*}
-    \begin{textblock*}{9cm}(7.5cm,6cm)
+    \begin{textblock*}{9cm}(5cm,5.5cm)
         \visible<3>{
         \centering
-           \includegraphics[width=9cm]{imgs/hybrid_nav.png}\\
+           \includegraphics[width=11cm]{imgs/hybrid_nav.png}\\
         }
     \end{textblock*}
 \end{frame}
@@ -476,9 +477,9 @@
             - Passive motion safety\\
             - Freezing robot problem\\
             - Optimal global control
-        \item Combining\\
+        \item Hybrid\\
             - Episode-based RL\\
-            - Hybrid
+            - Combining RL and MPC
     \end{itemize}
     % \only<2-3>{
     %     \begin{textblock*}{12cm}(4.8cm,3cm)
@@ -533,29 +534,28 @@
             - SAC [\cite{haarnojaZAL18}]\\
             \pause
         \item MDP components\\
-            - action\\
+            - action \pause $\rightarrow$ velocity\\
             \pause
-            - observation\\
+            - observation \pause\pause $\rightarrow$ LiDAR\\
             \pause
-            \pause
-            - reward function\\
+            - reward function $\rightarrow r=r_g+\sum r_{c_j}$\\
             \pause
             - dynamics\\
-            \hspace{2mm}constant \& ORCA
+            \hspace{2.3mm}constant \& ORCA
     \end{itemize}
-    \only<2>{
+    \only<2,3>{
         \begin{textblock*}{12cm}(5cm,2.5cm)
             \centering
             \resizebox{6cm}{!}{\input{graphs/navigation.tex}}
         \end{textblock*}
     }
-    \only<3-4>{
+    \only<4-6>{
         \begin{textblock*}{12cm}(5cm,2.5cm)
             \centering
             \resizebox{6cm}{!}{\input{graphs/static_obs.tex}}
         \end{textblock*}
     }
-    \only<4>{
+    \only<5,6>{
         \begin{textblock*}{12cm}(8.8cm,2.05cm)
             \begin{tikzpicture}
                 \draw[->, ultra thick] (0, 0) -- (0.5, -0.5);
@@ -570,13 +570,13 @@
             \end{tikzpicture}
         \end{textblock*}
     }
-    \only<5>{
+    \only<7,8>{
         \begin{textblock*}{12cm}(5.2cm,2.2cm)
             \centering
             \resizebox{7cm}{!}{\input{graphs/static_rew.tex}}
         \end{textblock*}
     }
-    \only<6>{
+    \only<9>{
         \begin{textblock*}{6cm}(8cm,1cm)
             \includegraphics[width=6cm]{imgs/env.png}
         \end{textblock*}
@@ -1047,8 +1047,8 @@
             - slow, not real-time\\
             - initial guess $\bar{\V{p}}=\V{p}_0$\\
             \pause
-            \hspace{3mm}$\rightarrow$ Rapidly-exploring random tree (RRT)\\
-            \hspace{8mm}[\cite{cosio_lissen_2026}]
+            \hspace{3mm}$\rightarrow$ Rapidly-exploring random tree (RRT)
+            % \hspace{8mm}[\cite{cosio_lissen_2026}]
     \end{itemize}
     \only<1>{
         \begin{textblock*}{6cm}(6cm, 1cm)
