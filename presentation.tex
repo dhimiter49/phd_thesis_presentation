@@ -131,6 +131,7 @@
     \map{ \step[fieldsource=entrykey, match={haarnojaZAL18}, final] \step[fieldset=shortjournal, fieldvalue={PMLR}] }
     \map{ \step[fieldsource=entrykey, match={cosio_lissen_2026}, final] \step[fieldset=shortjournal, fieldvalue={RO-MAN}] }
     \map{ \step[fieldsource=entrykey, match={berg_optimal_2011}, final] \step[fieldset=shortjournal, fieldvalue={ISRR}] }
+    \map{ \step[fieldsource=entrykey, match={li_prodmps_2022}, final] \step[fieldset=shortjournal, fieldvalue={RAL}] }
   }
 }
 
@@ -1281,12 +1282,13 @@
     }
 \end{frame}
 
-\begin{frame}[label=prodmp]{Probabilistic Dynamic Movement Primitives (ProDMP)}
+\begin{frame}[label=prodmp]{Probabilistic Dynamic Movement Primitives {\Fontsmaller[\cite{li_prodmps_2022}]}}
     \begin{itemize}
         \item Motion Primitives (MP)\\
+            % Giszter Convergent force fields organized in the frogs spinal cord
             - encode trajectories
             \pause
-        \item Dynamic MP\\
+        \item Dynamic MP [\cite{Schaal2006}]\\
             - damped spring model
             \pause
             \pause
@@ -1360,7 +1362,7 @@
 \end{frame}
 
 \subsection{Subsection 4.2}
-\begin{frame}[label=trpl]{Trust Region Projection Layers (TRPL)}
+\begin{frame}[label=trpl]{Trust Region Projection Layers (TRPL) {\Fontsmaller[\cite{otto_differentiable_2020}]}}
     \begin{itemize}
         \item Policy gradient\\
         \hspace{2mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$\\
@@ -1373,7 +1375,7 @@
         \item Trust regions\\
             \hspace{2mm}$\M{\theta}^\star= \argmax_{\M{\theta}}G(\M{\theta},\M{\theta}_{old}), \quad\text{s.t.}\quad D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta,\quad \forall \V{s}\in\mathcal{S}$
             \pause
-        \item Projection layer [\cite{otto_differentiable_2020}]\\
+        \item Projection layer \\
             \vspace{5mm}\hspace{20mm}$\mu \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\mu}} \tilde{\mu} \quad\;\; \Sigma \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\Sigma}} \tilde{\Sigma}$
     \end{itemize}
     \only<1->{
@@ -1405,7 +1407,7 @@
             \pause
             \pause
             \pause
-        \item Architecture\\
+        \item policy architecture \\
             - LiDAR
             \pause
     \end{itemize}
@@ -1548,7 +1550,7 @@
     }
 \end{frame}
 
-\begin{frame}[label=res_heter]{Results - Heterogeneous Crowd}
+\begin{frame}[label=res_heter]{Results - Heterogeneous Crowd {\Fontsmaller[\cite{everett_collision_2021}]}}
     \only<1->{
     \begin{textblock*}{10cm}(1.5cm,2cm)
         \resizebox{14cm}{!}{\input{graphs/plot_prodmp_inhom_snd.pgf}}
