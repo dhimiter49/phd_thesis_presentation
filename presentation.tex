@@ -130,6 +130,7 @@
     \map{ \step[fieldsource=entrykey, match={schulman2017ppo}, final] \step[fieldset=shortjournal, fieldvalue={CoRR}] }
     \map{ \step[fieldsource=entrykey, match={haarnojaZAL18}, final] \step[fieldset=shortjournal, fieldvalue={PMLR}] }
     \map{ \step[fieldsource=entrykey, match={cosio_lissen_2026}, final] \step[fieldset=shortjournal, fieldvalue={RO-MAN}] }
+    \map{ \step[fieldsource=entrykey, match={berg_optimal_2011}, final] \step[fieldset=shortjournal, fieldvalue={ISRR}] }
   }
 }
 
@@ -192,22 +193,22 @@
             \pause
             - naturally avoid the crowd \\
             \pause
-            - non-verbal cooperation \\
-            \pause
             - efficient and safe
         \pause
+        \vspace{5mm}
     \item Formalization \\
         $\rightarrow$ Markov Decision Process (MDP) $(\mathcal{S,A,P,R})$\\
         \pause
-            - $\mathcal{S}$ | position \& velocity, LiDAR\\
+            - $\mathcal{S}$ | position \& velocity / LiDAR\\
         \pause
-        - $\mathcal{A}$ | acceleration, velocity\\
-        \pause
-        - $\mathcal{R}:\mathcal{S}\times\mathcal{A}\rightarrow\mathbb{R}$\\
-        \hspace{4mm} e.g. reaching the goal\\
+        - $\mathcal{A}$ | acceleration / velocity\\
         \pause
         - $\mathcal{P}:\mathcal{S}\times\mathcal{A}\rightarrow \mathcal{S}$\\
-        \hspace{4mm} e.g. constant velocity, ORCA
+        \hspace{4mm} e.g. constant velocity / ORCA [\cite{berg_optimal_2011}]\\
+        \pause
+        - $\mathcal{R}:\mathcal{S}\times\mathcal{A}\rightarrow\mathbb{R}$\\
+        \hspace{4mm} e.g. reaching the goal
+        \pause
     \end{itemize}
     % \begin{textblock*}{4.8cm}(6.2cm,1.6cm)
     %     \visible<1->{
@@ -237,38 +238,38 @@
         \end{tikzpicture}
     \end{textblock*}
     \begin{textblock*}{7cm}(8cm,5.2cm)
-        \visible<7>{
+        \visible<6>{
             \resizebox{4cm}{!}{\input{schema/multi_agent.tex}}
         }
     \end{textblock*}
     \begin{textblock*}{7cm}(12.6cm,5cm)
-        \visible<7>{
+        \visible<6>{
             \resizebox{4cm}{!}{\input{schema/multi_agent_lidar.tex}}
         }
     \end{textblock*}
     \begin{textblock*}{7cm}(9cm,5.4cm)
-        \visible<8>{
+        \visible<7>{
             \resizebox{3cm}{!}{\input{schema/acc_control.tex}}
         }
     \end{textblock*}
     \begin{textblock*}{7cm}(12.6cm,5.4cm)
-        \visible<8>{
+        \visible<7>{
             \resizebox{3cm}{!}{\input{schema/vel_control.tex}}
         }
     \end{textblock*}
-    \begin{textblock*}{5cm}(11cm,5.2cm)
-        \visible<9>{
-            \resizebox{2.6cm}{!}{\input{schema/reward_comp_onlyreach.tex}}
-        }
-    \end{textblock*}
-    \begin{textblock*}{7cm}(9cm,5.4cm)
-        \visible<10->{
+    \begin{textblock*}{7cm}(9.8cm,5.4cm)
+        \visible<8>{
             \resizebox{3cm}{!}{\input{schema/const_crowd.tex}}
         }
     \end{textblock*}
-    \begin{textblock*}{7cm}(12.6cm,5.4cm)
-        \visible<10->{
+    \begin{textblock*}{7cm}(13.4cm,5.4cm)
+        \visible<8>{
             \resizebox{3cm}{!}{\input{schema/const_orca.tex}}
+        }
+    \end{textblock*}
+    \begin{textblock*}{5cm}(11.8cm,5.2cm)
+        \visible<9>{
+            \resizebox{2.6cm}{!}{\input{schema/reward_comp_onlyreach.tex}}
         }
     \end{textblock*}
 \end{frame}
@@ -328,7 +329,7 @@
             \hline
                 Aspect & \multicolumn{2}{c|}{RL} & \multicolumn{2}{c|}{MPC} \\
             \hline
-                Modeling & \textcolor{mygreen}{\checkmark} & Data & \textcolor{myred}{$\times$} & Approximate  \\
+                Modeling & \textcolor{mygreen}{\checkmark} & Exact & \textcolor{myred}{$\times$} & Approximate  \\
             \hline
                 Horizon & \textcolor{mygreen}{\checkmark} & Infinite & \textcolor{myred}{$\times$} & Limited\\
             \hline
@@ -366,7 +367,7 @@
             - {\Fontsmaller\cite{chen_socially_2017}}\\
             - {\Fontsmaller\cite{everett_collision_2021}}
             \pause
-        \item Hybrid (RL + MPC)\\
+        \item Hybrid (MPC + RL)\\
             % - {\Fontsmaller\cite{romero_actor-critic_2023}} \\
             - {\Fontsmaller\cite{tearle_predictive_2021}} \\
             - {\Fontsmaller\cite{xiao_learning_2023}}
