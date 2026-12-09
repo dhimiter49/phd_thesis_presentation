@@ -166,6 +166,7 @@
 \definecolor{lejla}{RGB}{162,97,255}
 \definecolor{orange}{RGB}{210,125,69}
 \definecolor{yellow}{RGB}{240,155,99}
+\definecolor{darkred}{RGB}{155,108,107}
 
 %title page
 \KITtitleframe
@@ -609,12 +610,16 @@
     \textbf{\Fontbig{Model Predictive Control for Navigation}}
 \end{frame}
 
-\begin{frame}{Model}
+\begin{frame}[label=model]{Model}
     \begin{itemize}
         \pause
         \item Holonomic robot\\
             \pause
             - Newton dynamics
+            \pause
+            \pause
+            \pause
+            \pause
             \pause
         \item Matrix form\\
             - initial conditions $x_0, \dot{x}_0$\\
@@ -628,7 +633,7 @@
             - $P=\T{\begin{bmatrix} \T{X},\T{Y}\end{bmatrix}}$
     \end{itemize}
     \only<1->{
-        \begin{textblock*}{3cm}(2.3cm,0.6cm)
+        \begin{textblock*}{3cm}(2.3cm,0.4cm)
             \resizebox{3.6cm}{!}{\input{schema/mpc_schema_model.tex}}
         \end{textblock*}
     }
@@ -650,15 +655,18 @@
         \end{textblock*}
     }
     \only<3->{
-        \begin{textblock*}{5cm}(9cm,1.2cm)
-            \begin{align*}
-                x_{1} &= x_0 + T\dot{x}_0 + \dfrac{1}{2}T^2\ddot{x}_0 \\
-                \dot{x}_1 &= \dot{x}_0 + T\ddot{x}_0 \Leftrightarrow \ddot{x}_0=\dfrac{\dot{x}_1-\dot{x}_0}{T},
-            \end{align*}
+        \begin{textblock*}{3cm}(9.2cm,1.5cm)
+            \resizebox{3.6cm}{!}{\input{schema/Newton_dyn.tex}}
         \end{textblock*}
+        % \begin{textblock*}{5cm}(9cm,1.2cm)
+        %     \begin{align*}
+        %         x_{1} &= x_0 + T\dot{x}_0 + \dfrac{1}{2}T^2\ddot{x}_0 \\
+        %         \dot{x}_1 &= \dot{x}_0 + T\ddot{x}_0 \Leftrightarrow \ddot{x}_0=\dfrac{\dot{x}_1-\dot{x}_0}{T},
+        %     \end{align*}
+        % \end{textblock*}
     }
-    \only<4->{
-        \begin{textblock*}{5cm}(9cm,3.2cm)
+    \only<8->{
+        \begin{textblock*}{5cm}(6cm,3.8cm)
             \begin{align*}
                 \begin{bmatrix}x_1 \\ \dot{x}_1\end{bmatrix}
                 % &=\begin{bmatrix}1 & T \\ 0 & 1\end{bmatrix} \begin{bmatrix}x_0 \\ \dot{x}_0\end{bmatrix} + \begin{bmatrix}\frac{1}{2}T^2 \\ T\end{bmatrix}\frac{\dot{x}_1-\dot{x}_0}{T}\\
@@ -666,37 +674,39 @@
             \end{align*}
         \end{textblock*}
     }
-    \only<5>{
-        \begin{textblock*}{14cm}(6cm,5.4cm)
-                $X=X_0+\dfrac{1}{2}T\dot{X}_0+\M{M}_{xv}\dot{X}, \quad \M{M}_{xv} = \begin{bmatrix}1/2 & 0 & \dots & 0 \\ 1 & 1/2 & \ddots & \vdots \\ \vdots & \ddots & \ddots & 0 \\ 1 & \dots & 1 & 1/2 \end{bmatrix}T$
+    \only<9>{
+        \begin{textblock*}{14cm}(6cm,6cm)
+            $X=X_0+\dfrac{1}{2}T\dot{X}_0+\M{M}_{xv}\dot{X}, \quad \M{M}_{xv} = \begin{bmatrix} \M{1/2} & \M{0} \\ \M{1} & \M{1/2}\end{bmatrix}T$
         \end{textblock*}
     }
-    \only<6>{
-        \begin{textblock*}{14cm}(6cm,6.05cm)
+    \only<10>{
+        \begin{textblock*}{14cm}(6cm,6cm)
             $P=P_0+\dfrac{1}{2}T\dot{P}_0+\M{M}_{pv}\dot{P}, \quad \M{M}_{pv} = \begin{bmatrix} \M{M}_{xv} & \M{0} \\ \M{0} & \M{M}_{yv}\end{bmatrix}T$
         \end{textblock*}
     }
 \end{frame}
 
-\begin{frame}{Objective}
+\begin{frame}[label=obj]{Objective}
     \begin{itemize}
-           \pause
+        \pause
         \item Reference $P^{ref}$
-           \pause
-           \pause
-           \pause
+            \pause
+            \pause
+            \pause
+            \vspace{5mm}
         % \item Minimize\\
         %     - $P - P^{ref}$
         %    \pause
         \item Quadratic objective\\
             - $\dfrac{1}{2}\left\vert\left\vert P - P^{ref}\right\vert\right\vert^2$
-           \pause
-           \pause
+            \pause
+            \pause
+            \vspace{5mm}
         % \item Regularisation term\\
         %     - $\left\vert\left\vert \dot{P}\right\vert\right\vert^2$
            % \pause
         \item QP solver\\
-            - $\min\limits_{\dot{P}}\dfrac{1}{2}\T{\dot{P}}Q\dot{P}+l\dot{P}$
+            - $\min\limits_{\dot{P}}\dfrac{1}{2}\T{\dot{P}}\textcolor{orange}{Q}\dot{P}+\textcolor{lejla}{l}\dot{P}$
     \end{itemize}
     \only<1->{
         \begin{textblock*}{3cm}(2.8cm,0.6cm)
@@ -709,17 +719,17 @@
         \end{textblock*}
     }
     \only<6->{
-        \begin{textblock*}{12cm}(5.4cm,4.6cm)
+        \begin{textblock*}{12cm}(5cm,5.2cm)
             \begin{align*}
-                & \min\limits_{\dot{P}}\dfrac{1}{2}\left\vert\left\vert P - P^{ref}\right\vert\right\vert^2 \\
-                \Leftrightarrow & \min\limits_{\dot{P}} \T{\left(P_0-P^{ref}+\dfrac{1}{2}T\dot{P}_0+\M{M}_{pv}\dot{P}\right)}\left(\dots\right)\\
-                \Leftrightarrow & \min\limits_{\dot{P}}\underbrace{\T{\left(P_0-P^{ref} + \dfrac{1}{2}T\dot{P}_0 \right)}\M{M}_{pv}}_{l}\dot{P} + \dfrac{1}{2}\T{\dot{P}}\underbrace{\T{\M{M}_{pv}}\M{M}_{pv}}_{Q} \dot{P}.
+                & \min\limits_{\textcolor{darkred}{\dot{P}}}\dfrac{1}{2}\left\vert\left\vert P - P^{ref}\right\vert\right\vert^2 \\
+                % \Leftrightarrow & \min\limits_{\dot{P}} \T{\left(P_0-P^{ref}+\dfrac{1}{2}T\dot{P}_0+\M{M}_{pv}\dot{P}\right)}\left(\dots\right)\\
+                \Leftrightarrow & \min\limits_{\textcolor{darkred}{\dot{P}}}\dfrac{1}{2}\T{\textcolor{darkred}{\dot{P}}}\underbrace{\T{\M{M}_{pv}}\M{M}_{pv}}_{\textcolor<7>{orange}{Q}} \textcolor{darkred}{\dot{P}} + \underbrace{\T{\left(P_0-P^{ref} + \dfrac{1}{2}T\dot{P}_0 \right)}\M{M}_{pv}}_{\textcolor<7>{lejla}{l}}\textcolor{darkred}{\dot{P}}.
             \end{align*}
         \end{textblock*}
     }
 \end{frame}
 
-\begin{frame}{Constraints}
+\begin{frame}[label=const]{Constraints}
     \begin{itemize}
             \pause
         \item Control\\
@@ -736,6 +746,8 @@
             \hspace{4mm}$\rightarrow \vert\vert \V{p} - \V{p}_{c_j}\vert\vert\geq d$\\
             \pause
             - linearization
+            \pause
+            \pause
             \pause
             \pause
             \pause
@@ -762,34 +774,37 @@
         \end{textblock*}
     }
     \only<7>{
-        \begin{textblock*}{5cm}(12.6cm,3.2cm)
-            $\M{M}_{i}\dot{P} < B_{i}$\\
-            $\M{M}_{i}=\begin{bmatrix}-\M{I}_Nm_i \: \vert \: \M{I}_N\end{bmatrix}$\\
-            $B_{i}=\T{\begin{bmatrix}b_{i}, \dots b_{i}\end{bmatrix}}$
+        \begin{textblock*}{4cm}(12.8cm,3.3cm)
+            $k\in \{1,\dots N\}$
         \end{textblock*}
-        \begin{textblock*}{5cm}(12.6cm,5.2cm)
-            $\M{M}_{i}\ddot{P} < B_{i}$\\
-            $\M{M}_{i}\M{M}_{\ddot{P}\dot{P}}\dot{P} < B_{i}$\\
-        \end{textblock*}
+        % \begin{textblock*}{4cm}(12.6cm,3.2cm)
+        %     $\M{M}_{i}\dot{P} < B_{i}$\\
+        %     $\M{M}_{i}=\begin{bmatrix}-\M{I}_Nm_i \: \vert \: \M{I}_N\end{bmatrix}$\\
+        %     $B_{i}=\T{\begin{bmatrix}b_{i}, \dots b_{i}\end{bmatrix}}$
+        % \end{textblock*}
+        % \begin{textblock*}{4cm}(12.6cm,5.2cm)
+        %     $\M{M}_{i}\ddot{P} < B_{i}$\\
+        %     $\M{M}_{i}\M{M}_{\ddot{P}\dot{P}}\dot{P} < B_{i}$\\
+        % \end{textblock*}
     }
-    \only<9-11>{
+    \only<9-13>{
         \begin{textblock*}{5cm}(6.5cm,4.5cm)
             $\hat{\V{u}}_{c_j}(\V{p} - \V{p}_{c_j})\geq d $\\
             \vspace{2mm}
             $\hat{\V{u}}_{c_j}=\dfrac{\V{p} - \V{p}_{c_j}}{\vert\vert \V{p} - \V{p}_{c_j}\vert\vert}$\\
         \end{textblock*}
     }
-    \only<10-11>{
+    \only<10-13>{
         \begin{textblock*}{9cm}(10cm,2.7cm)
             \resizebox{6cm}{!}{\input{schema/collision_avoidance.tex}}
         \end{textblock*}
     }
-    \only<11>{
+    \only<11-13>{
         \begin{textblock*}{5cm}(6.3cm,6.3cm)
             \textcolor{orange}{$\hat{\V{u}}_{c_j,k}=\dfrac{\bar{\V{p}}_k - \V{p}_{c_j,k}}{\vert\vert \bar{\V{p}}_k - \V{p}_{c_j,k}\vert\vert}$}
         \end{textblock*}
     }
-    \only<12-13>{
+    \only<14-15>{
         \begin{textblock*}{9cm}(7cm,3.5cm)
             \begin{tikzpicture}
                 \node at (0.54,1.8) {Collision};
@@ -807,7 +822,7 @@
             \end{tikzpicture}
         \end{textblock*}
     }
-    \only<13>{
+    \only<15>{
         \begin{textblock*}{9cm}(12.5cm,3.5cm)
             $\dot{P}=\begin{bmatrix}\dot{x}_1 \\\vdots \\\dot{x}_{N-1} \\\dot{y}_1 \\\vdots \\\dot{y}_{N-1}\end{bmatrix}\in\mathbb{R}^{2(N-1)}$\\
         \end{textblock*}

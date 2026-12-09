@@ -1,0 +1,16 @@
+\begin{tikzpicture}
+    \useasboundingbox (-0.5,-1) rectangle (3, 1);
+    \coordinate (agent) at (0, 0);
+    \coordinate (agent_) at (2.5, 0);
+    \fill[mygreen] (agent) circle (0.5);
+    \node at ([yshift=7mm]agent) {$x_0$};
+
+    \draw[->, -{Stealth[width=2mm]}, line width=1.5] (agent) -- (2, 0) node[midway, above, sloped] () {$\dot{x}_0$};
+    \draw<4->[->, -{Stealth[width=2mm]}, line width=1.5] ([yshift=-1mm]agent) -- (1, -0.1) node[midway, below, xshift=1mm] () {$\ddot{x}_0$};
+
+    % \draw<5->[->, -{Stealth[width=2mm]}, line width=1.5] (agent) -- (3, 0) node[midway, above, xshift=4mm] () {$\dot{x}_{1}$};
+    \draw<5->[->, black!30, -{Stealth[width=2mm]}, line width=1.5] (2, 0) -- (2.5, 0) node[midway, above, xshift=-1.5mm] () {\textcolor{black!30}{$\ddot{x}_{0}$}};
+    \fill<6->[mygreen, opacity=0.4] (agent_) circle (0.5);
+    \node<6-> at ([yshift=7mm]agent_) {$x_1$};
+    \draw<7->[->, -{Stealth[width=2mm]}, line width=1.5] (agent_) -- ([xshift=30mm]agent_) node[midway, above] () {$\dot{x}_1$};
+\end{tikzpicture}
