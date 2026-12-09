@@ -1055,7 +1055,7 @@
         \pause
         \item Long $N$ problem\\
             - slow, not real-time\\
-            - initial guess $\bar{\V{p}}=\V{p}_0$\\
+            - initial guess $\bar{\V{p}}_k=\V{p}_0$\\
             \pause
             \hspace{3mm}$\rightarrow$ Rapidly-exploring random tree (RRT)
             % \hspace{8mm}[\cite{cosio_lissen_2026}]
@@ -1346,7 +1346,7 @@
         \item Control\\
             % - PD-controller $K_p\Delta \V{p} +K_d\Delta \dot{\V{p}}$\\
             % - velocity $\dot{\V{p}}_t$\\
-            - MPC $\min\limits_{\dot{P}}\dfrac{1}{2}\left\vert\left\vert P - P^{ref}\right\vert\right\vert^2$
+            - MPC $\min\limits_{\dot{P}}\dfrac{1}{2}\left\vert\left\vert P - \textcolor{cyan}{P^{ref}}\right\vert\right\vert^2$
             \pause
         \item Process\\
             \pause
@@ -1385,7 +1385,7 @@
             \hspace{2mm}$\M{\theta}^\star= \argmax_{\M{\theta}}G(\M{\theta},\M{\theta}_{old}), \quad\text{s.t.}\quad D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta,\quad \forall \V{s}\in\mathcal{S}$
             \pause
         \item Projection layer \\
-            \vspace{5mm}\hspace{20mm}$\mu \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\mu}} \tilde{\mu} \quad\;\; \Sigma \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\Sigma}} \tilde{\Sigma}$
+            \vspace{5mm}\hspace{15mm}$\mu \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\mu}} \tilde{\mu} \quad\;\; \Sigma \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\Sigma}} \tilde{\Sigma}$
     \end{itemize}
     \only<1->{
         \begin{textblock*}{12cm}(7.5cm,1.2cm)
@@ -1596,8 +1596,7 @@
 
 \begin{frame}{Conclusion \& Future Work}
     \begin{itemize}
-        \item RL\\
-            - MDP choices
+        \item MDP choices \& RL\\
             \pause
         \item MPC limitations\\
             - Freezing robot problem\\
@@ -1648,7 +1647,7 @@
 
 \appendix
 \begin{frame}[label={intro}]
-\frametitle{Thesis}
+\frametitle{A1: Topic}
     \centering
     \textbf{\Fontviiii{Safe Reinforcement Learning for Robot Navigation with Model Predictive Control}}
     \vspace{4cm}
@@ -1710,7 +1709,7 @@
 \end{frame}
 
 \begin{frame}[label={intro}]
-\frametitle{Context}
+\frametitle{A1: Context}
     \begin{itemize}
         \item Inria + UGA + MIAI
             \pause
@@ -1739,7 +1738,7 @@
 \end{frame}
 
 \begin{frame}[label={intro}]
-\frametitle{MDP}
+\frametitle{A1: MDP}
     \begin{itemize}
         \item Formalization \\
             $\rightarrow$ Markov Decision Process (MDP)\\
@@ -1762,7 +1761,7 @@
 
 
 \begin{frame}[label={intro}]
-\frametitle{Navigation MDP}
+\frametitle{A1: Navigation MDP}
     \begin{itemize}
         \item State/Observation $\mathcal{S}/\mathcal{O}$\\
             - positions $\V{p}, \V{p}_{c_j}$ and velocities $\dot{\V{p}}, \dot{\V{p}}_{c_j}$\\
@@ -1828,7 +1827,7 @@
 \end{frame}
 
 \begin{frame}[label={intro}]
-\frametitle{Model Predictive Control (MPC)}
+\frametitle{A1: Model Predictive Control (MPC)}
     \begin{itemize}
         \item Problem $(\mathcal{S,A,P,R,\textcolor{mygreen}{C}})$\\
         \vspace{34mm}
@@ -1893,7 +1892,7 @@
 \end{frame}
 
 \begin{frame}[label={intro}]
-\frametitle{Reinforcement Learning (RL)}
+\frametitle{A1: Reinforcement Learning (RL)}
     \begin{itemize}
     \item Problem $(\mathcal{S,A,P,R}, \gamma)$\\
     \vspace{35mm}
@@ -1935,7 +1934,7 @@
 \end{frame}
 
 \begin{frame}[label={rl}]
-\frametitle{Policy Gradient}
+\frametitle{A2: Policy Gradient}
     \begin{itemize}
         \item Policy\\
         \hspace{5mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$
@@ -1964,8 +1963,20 @@
     }
 \end{frame}
 
+\begin{frame}[label={pg_deriv}]
+\frametitle{A2: Derivation}
+\begin{equation*}
+    \begin{split}
+    \nabla_\theta G(\theta)&=\nabla_\theta\mathbb{E}_{\tau\sim p_\theta}\sum_t \gamma^t r(s_t,a_t)\\
+    &= \nabla_\theta\int p_\theta(\tau)R(\tau)d\tau= \int \nabla_\theta p_\theta(\tau)R(\tau)d\tau=\int p_\theta(\tau) \nabla_\theta \log p_\theta(\tau) R(\tau)d\tau\\
+    &= \mathbb{E}_{\tau\sim p_\theta(\tau)} \left[\left(\sum_t\nabla_\theta\pi_\theta(a_{t}\vert s_{t})\right)\left(\sum_{k=0}\gamma^{k}r(s_{k},a_{k})\right)\right]\\
+    &\approx\sum_i\sum_t\nabla_\theta\pi_\theta(a_{i,t}\vert s_{i,t})\left(\sum_{k=t}\gamma^{k-t}r(s_{i,k},a_{i,k})\right) \\
+    \end{split}
+\end{equation*}
+\end{frame}
+
 \begin{frame}[label={rl}]
-\frametitle{Trust Region Projection Layers (TRPL)}
+\frametitle{A2: Trust Region Projection Layers (TRPL)}
     \begin{itemize}
         \item Trust regions\\
             - stabilize learning\\
@@ -1990,7 +2001,7 @@
 \end{frame}
 
 \begin{frame}[label={app_mpc}]
-\frametitle{A1: MPC for Navigation}
+\frametitle{A3: MPC for Navigation}
 \begin{itemize}
     \item Formula and constraints
 \end{itemize}
@@ -1998,7 +2009,7 @@
 \end{frame}
 
 \begin{frame}[label={app_mpc}]
-\frametitle{A1: MPC for Navigation}
+\frametitle{A3: MPC for Navigation}
     \begin{textblock*}{12cm}(2cm,2cm)
         \Fontsmaller
         \begin{align*}
@@ -2008,47 +2019,6 @@
             &-\hat{\M{U}}_{c_j}\M{M}_{pv}\dot{P}\leq - d + \hat{\M{U}}_{c_j}\left(-(P_{c_j}-P_0)+\frac{1}{2}T\dot{P}_0\right).\\
         \end{align*}
     \end{textblock*}
-\end{frame}
-
-\begin{frame}[label={app2}]
-\frametitle{A2: Environment}
-\begin{equation*}
-    \begin{split}
-    \nabla_\theta G(\theta)&=\nabla_\theta\mathbb{E}_{\tau\sim p_\theta}\sum_t \gamma^t r(s_t,a_t)\\
-    &= \nabla_\theta\int p_\theta(\tau)R(\tau)d\tau= \int \nabla_\theta p_\theta(\tau)R(\tau)d\tau=\int p_\theta(\tau) \nabla_\theta \log p_\theta(\tau) R(\tau)d\tau\\
-    &= \mathbb{E}_{\tau\sim p_\theta(\tau)} \left[\left(\sum_t\nabla_\theta\pi_\theta(a_{t}\vert s_{t})\right)\left(\sum_{k=0}\gamma^{k}r(s_{k},a_{k})\right)\right]\\
-    &\approx\sum_i\sum_t\nabla_\theta\pi_\theta(a_{i,t}\vert s_{i,t})\left(\sum_{k=t}\gamma^{k-t}r(s_{i,k},a_{i,k})\right) \\
-    \end{split}
-\end{equation*}
-\end{frame}
-
-\begin{frame}[label={app3}]
-\frametitle{A3: DMP}
-\begin{itemize}
-    \item From DMP to ProDMP
-\end{itemize}
-\end{frame}
-
-\begin{frame}[label={app4}]
-\frametitle{A4: Policy Gradient \& PPO \Fontsmaller}
-\begin{itemize}
-    \item In practice PG is implemented with: \\
-\end{itemize}
-\end{frame}
-
-\begin{frame}[label={app5}]
-\frametitle{A5: Differentiable trust-regions}
-\begin{itemize}
-    \item Gaussian KL-divergence
-\end{itemize}
-\end{frame}
-
-\begin{frame}[label={app6}]
-\frametitle{A6: Safe RL exploration with constraints}
-\begin{itemize}
-    \item Extend TR to any constraint
-    \item Multiple-objectives that represent cost functions
-\end{itemize}
 \end{frame}
 
 \begin{frame}[label={app7}]
@@ -2085,12 +2055,6 @@
        }
     \end{textblock*}
 \end{frame}
-
-
-\begin{frame}[label={app8}]
-\frametitle{A8: MPC Biped Walking}
-\end{frame}
-
 
 \begin{frame}[label={results}]
 \frametitle{Results - Homogeneous Crowd}
