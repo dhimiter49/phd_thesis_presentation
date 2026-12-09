@@ -1389,29 +1389,32 @@
 \begin{frame}[label=trpl]{Trust Region Projection Layers (TRPL) {\Fontsmaller[\cite{otto_differentiable_2020}]}}
     \begin{itemize}
         \item Policy gradient\\
+            \vspace{2mm}
         \hspace{2mm}$\pi_{\V{\theta}}(\V{a}\vert\V{s})=\mathcal{N}(\V{a}\vert\mu_{\V{\theta}}(\V{s}), \Sigma_{\V{\theta}}(\V{s}))$\\
         \pause
+            \vspace{2mm}
         \hspace{2mm}$\V{\theta} \leftarrow \V{\theta} + \eta \nabla_{\V{\theta}}G(\V{\theta})$\\
         \pause
-        \item Gradient\\
-            \hspace{2mm}$\nabla_{\V{\theta}}G(\V{\theta})=\nabla_{\V{\theta}} \int p_{\V{\theta}}(\tau) \sum\limits_{t} \gamma^t  \mathcal{R}(\V{s}_{t},\V{a}_{t})d\V{\tau}$
-            \pause
-        \item Trust regions\\
-            \hspace{2mm}$\M{\theta}^\star= \argmax_{\M{\theta}}G(\M{\theta},\M{\theta}_{old}), \quad\text{s.t.}\quad D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta,\quad \forall \V{s}\in\mathcal{S}$
-            \pause
+        % \item Gradient\\
+        %     \hspace{2mm}$\nabla_{\V{\theta}}G(\V{\theta})=\nabla_{\V{\theta}} \int p_{\V{\theta}}(\tau) \sum\limits_{t} \gamma^t  \mathcal{R}(\V{s}_{t},\V{a}_{t})d\V{\tau}$
+        %     \pause
+        % \item Trust regions\\
+        %     \hspace{2mm}$\M{\theta}^\star= \argmax_{\M{\theta}}G(\M{\theta},\M{\theta}_{old}), \quad\text{s.t.}\quad D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta,\quad \forall \V{s}\in\mathcal{S}$
+        %     \pause
+            \vspace{4mm}
         \item Projection layer \\
-            \vspace{5mm}\hspace{15mm}$\mu \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\mu}} \tilde{\mu} \quad\;\; \Sigma \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\Sigma}} \tilde{\Sigma}$
+            \vspace{2mm}\hspace{6mm}$\mu \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\mu}} \tilde{\mu} \quad\;\; \Sigma \xrightarrow{D(\pi_{\M{\theta}_{old}}, \pi_{\M{\theta}}) < \delta_{\Sigma}} \tilde{\Sigma}$
     \end{itemize}
     \only<1->{
-        \begin{textblock*}{12cm}(7.5cm,1.2cm)
+        \begin{textblock*}{12cm}(6.4cm,1.4cm)
             \centering
             \resizebox{6.2cm}{!}{\input{schema/fcn.tex}}
         \end{textblock*}
     }
-    \only<4->{
-        \begin{textblock*}{12cm}(8.3cm,5.2cm)
+    \only<3->{
+        \begin{textblock*}{12cm}(6.4cm,5.1cm)
             \centering
-            \resizebox{5.2cm}{!}{\input{schema/trust_region.tex}}
+            \resizebox{6cm}{!}{\input{schema/trust_region.tex}}
         \end{textblock*}
     }
 \end{frame}
@@ -1421,9 +1424,7 @@
         \item TRPL + ProDMP [\cite{otto_deep_2023}]\\
             \pause
             - RL parameters\\
-            \pause
             - training parameters\\
-            \pause
             - ProDMP parameters
             \pause
         \item Intrinsic reward\\
@@ -1435,17 +1436,17 @@
             - LiDAR
             \pause
     \end{itemize}
-    \begin{textblock*}{4cm}(5cm,3.1cm)
-        \only<2->{$\gamma \quad \lambda \quad \delta_\mu \quad \delta_\Sigma$\\}
-        \only<3->{$\eta \quad B \quad \V{h}$\\}
-        \only<4->{$n_b \quad c_{\V{w}} \quad c_g \quad r \quad c_g$}
-    \end{textblock*}
-    \only<5-7>{
+    % \begin{textblock*}{4cm}(5cm,3.1cm)
+    %     \only<2->{$\gamma \quad \lambda \quad \delta_\mu \quad \delta_\Sigma$\\}
+    %     \only<3->{$\eta \quad B \quad \V{h}$\\}
+    %     \only<4->{$n_b \quad c_{\V{w}} \quad c_g \quad r \quad c_g$}
+    % \end{textblock*}
+    \only<3-5>{
         \begin{textblock*}{10cm}(5.8cm,4.6cm)
             \resizebox{5cm}{!}{\input{schema/mpc_hybrid_intrinsic.tex}}
         \end{textblock*}
     }
-    \only<8->{
+    \only<6->{
         \begin{textblock*}{10cm}(8.2cm,2.8cm)
             \resizebox{9cm}{!}{\input{schema/policy_net_2x1d.tex}}
         \end{textblock*}
@@ -2033,6 +2034,16 @@
             &\M{S}_{a_i}\M{M}_{a_i} \begin{bmatrix} \M{D} & \M{0} \\ \M{0} & \M{D}\end{bmatrix} \dot{P} < \M{S}_{a_i} \left(B_{a_i} + \dfrac{\M{M}_{a_i}}{T}\T{\begin{bmatrix} \dot{x}_0, 0, \dots \dot{y}_0, 0, \dots\end{bmatrix}}\right),\\
             &-\hat{\M{U}}_{c_j}\M{M}_{pv}\dot{P}\leq - d + \hat{\M{U}}_{c_j}\left(-(P_{c_j}-P_0)+\frac{1}{2}T\dot{P}_0\right).\\
         \end{align*}
+    \end{textblock*}
+\end{frame}
+
+
+\begin{frame}[label={trpl_prodmp}]
+\frametitle{A4: Parameters}
+    \begin{textblock*}{4cm}(5cm,3.1cm)
+        \only<2->{$\gamma \quad \lambda \quad \delta_\mu \quad \delta_\Sigma$\\}
+        \only<3->{$\eta \quad B \quad \V{h}$\\}
+        \only<4->{$n_b \quad c_{\V{w}} \quad c_g \quad r \quad c_g$}
     \end{textblock*}
 \end{frame}
 
