@@ -34,7 +34,7 @@
     }
 
     % Concatenate LiDAR and LiDAR Vel
-    \only<9->{
+    \only<7->{
     \node[draw, minimum width=2*\squareSize, minimum height=\gridSize*\squareSize] (lidar_cat) at ([xshift=2.6cm, yshift=-1.4cm]lidar) {};
     \foreach \i in {1,...,\gridSizeIter} {
       \ifnum \i = 3
@@ -50,7 +50,7 @@
     \draw[->, -{Stealth[width=2mm]}] ([xshift=0.8cm, yshift=-1.4cm]lidar.east) -- ([xshift=-0.2cm]lidar_cat.west) node[midway, above, yshift=4pt] () {\textit{cat}};
     }
 
-    \only<10->{
+    \only<8->{
     % CNN
     \node[draw, fill=white, minimum width=2*\squareSize, minimum height=\gridSizeCnn*\squareSize] (cnn_lidar) at ([xshift=3cm,yshift=0.4cm]lidar_cat) {};
         \foreach \i in {1,...,\gridSizeCnnIter} {
@@ -68,23 +68,23 @@
             \draw ([yshift=-\i*\squareSize]cnn_lidar.north west) -- ([yshift=-\i*\squareSize]cnn_lidar.north east);
         }
         \draw (cnn_lidar.north) -- (cnn_lidar.south);
-    \draw [->, -{Stealth[width=2mm]}] ([xshift=0.2cm]lidar_cat.east) -- ([xshift=-0.2cm]cnn_lidar.west) node[midway, above, yshift=4pt] () {\textcolor<11-13>{mygreen}{1D CNN}};
+    \draw [->, -{Stealth[width=2mm]}] ([xshift=0.2cm]lidar_cat.east) -- ([xshift=-0.2cm]cnn_lidar.west) node[midway, above, yshift=4pt] () {\textcolor<9-11>{mygreen}{1D CNN}};
     }
 
-    \only<11>{
+    \only<9>{
         \draw[ultra thick, mygreen] ([yshift=-6*\squareSize]lidar_cat.north west) -- ([yshift=-6*\squareSize]lidar_cat.north east) -- ([yshift=-3.5*\squareSize]lidar_cat.north east) -- ([yshift=-3.5*\squareSize]lidar_cat.north west) -- cycle;
         \draw[ultra thick, mygreen] ([yshift=-4*\squareSize]cnn_lidar.north west) -- ([yshift=-4*\squareSize]cnn_lidar.north east) -- ([yshift=-3*\squareSize]cnn_lidar.north east) -- ([yshift=-3*\squareSize]cnn_lidar.north west) -- cycle;
     }
-    \only<12>{
+    \only<10>{
         \draw[ultra thick, mygreen] ([yshift=-5*\squareSize]lidar_cat.north west) -- ([yshift=-5*\squareSize]lidar_cat.north east) -- ([yshift=-2.5*\squareSize]lidar_cat.north east) -- ([yshift=-2.5*\squareSize]lidar_cat.north west) -- cycle;
         \draw[ultra thick, mygreen] ([yshift=-3*\squareSize]cnn_lidar.north west) -- ([yshift=-3*\squareSize]cnn_lidar.north east) -- ([yshift=-2*\squareSize]cnn_lidar.north east) -- ([yshift=-2*\squareSize]cnn_lidar.north west) -- cycle;
     }
-    \only<13>{
+    \only<11>{
         \draw[ultra thick, mygreen] ([yshift=-2.5*\squareSize]lidar_cat.north west) -- ([yshift=-2.5*\squareSize]lidar_cat.north east) -- (lidar_cat.north east) -- (lidar_cat.north west) -- cycle;
         \draw[ultra thick, mygreen] ([yshift=-\squareSize]cnn_lidar.north west) -- ([yshift=-\squareSize]cnn_lidar.north east) -- (cnn_lidar.north east) -- (cnn_lidar.north west) -- cycle;
     }
 
-    \only<16->{
+    \only<14->{
     % MLP for obs
     \node[draw, minimum width=\squareSize, minimum height=5*\squareSize] (obs_mlp) at ([yshift=3cm, xshift=7.8cm]obs) {};
     \foreach \i in {0,...,4} {
@@ -98,7 +98,7 @@
     \draw [->, -{Stealth[width=2mm]}] ([xshift=0.8cm, yshift=3cm]obs.east) -- ([xshift=-0.2cm]obs_mlp.west)  node[midway, above, yshift=4pt] () {FCN};
     }
 
-    \only<15->{
+    \only<13->{
     % Flatten
     \node[draw, minimum width=\squareSize, minimum height=5*\squareSize] (flat_lidar) at ([xshift=2.6cm]cnn_lidar) {};
     \foreach \i in {0,...,4} {
@@ -111,7 +111,7 @@
     \draw [->, -{Stealth[width=2mm]}] ([xshift=0.6cm]cnn_lidar.east) -- ([xshift=-0.2cm]flat_lidar.west)  node[midway, above, yshift=4pt] () {\textit{flatten}};
     }
 
-    \only<17->{
+    \only<15->{
     \draw ([xshift=0.2cm]flat_lidar.east) -- ([xshift=0.85cm]flat_lidar.east);
     \draw ([xshift=0.2cm]obs_mlp.east) -| ([xshift=0.85cm]flat_lidar.east);
     % FCN after cat
@@ -149,7 +149,7 @@
     \draw [->, -{Stealth[width=2mm]}] ([xshift=0.2cm]mlp_cat_0.east) -- ([xshift=-0.2cm]mlp_std.west)  node[midway, above, yshift=1pt, sloped] () {FCN};
     }
 
-    \only<18->{
+    \only<16->{
     % Weight sampling
     \draw (mlp_std_str) -| ([xshift=0.5cm]mlp_mean_str.east);
     \draw (mlp_mean_str) -- ([xshift=0.5cm]mlp_mean_str.east);
@@ -157,12 +157,12 @@
     \draw [->, -{Stealth[width=2mm]}] ([xshift=0.5cm]mlp_mean_str.east) -- ([yshift=0.2cm]weights.north);
     }
 
-    \only<19->{
+    \only<17->{
     \node[rectangle, draw=black, rounded corners=2pt] (traj) at ([xshift=-4.4cm]weights.west) {\Large$\boldsymbol{\lambda}_t=$\\[1ex] \Large$\{\boldsymbol{p}_{t+1},\dots,\boldsymbol{p}_{t+M}\}$};
     \draw [->, -{Stealth[width=2mm]}] ([xshift=-0.2cm]weights.west) -- ([xshift=0.2cm]traj.east) node[midway, above, yshift=3pt] () {\Large ProDMP \\ \Large $\rho(\boldsymbol{w}, \boldsymbol{p}_t)$};
     }
 
-    \only<20->{
+    \only<18->{
     \node[rectangle, draw=black, rounded corners=2pt] (action) at ([xshift=-3.8cm]traj.west) {\Large$\boldsymbol{a}_{t}=$\\[1ex] \Large$\{\dot{p}^x,\dot{p}^y\}$};
     \draw [->, -{Stealth[width=2mm]}] ([xshift=-0.2cm]traj.west) -- ([xshift=0.2cm]action.east) node[midway, above, yshift=3pt] () {\Large MPC \\ \Large $\nu(\boldsymbol{\lambda}_t,\boldsymbol{o}_t,\boldsymbol{c}_t)$};
     }
