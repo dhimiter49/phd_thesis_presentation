@@ -492,42 +492,6 @@
             - Episode-based RL\\
             - Combining RL and MPC
     \end{itemize}
-    % \only<2-3>{
-    %     \begin{textblock*}{12cm}(4.8cm,3cm)
-    %         \Fontsmaller
-    %         \begin{align*}
-    %             \min\limits_{\dot{P}} \quad & go\_to\_goal(\dot{P})\\
-    %             \text{s.t.} \quad & maintain\_threshold\_vel(\dot{P}),\\
-    %             & maintain\_threshold\_acc(\dot{P}),\\
-    %             & maintain\_distance\_to\_crowd(\dot{P}),\\
-    %             & brake\_at\_trajectory\_end(\dot{P}).\\
-    %         \end{align*}
-    %     \end{textblock*}
-        % \begin{textblock*}{12cm}(4.8cm,1cm)
-        %     \Fontsmaller
-        %     \begin{align*}
-        %         \min\limits_{\dot{P}} \quad &\frac{1}{2} \T{\dot{P}} \T{\M{M}_{pv}} \M{M}_{pv}\dot{P} +  \T{\left(P_0-P^{ref}+ \frac{1}{2}T\dot{P}_0\right)}\M{M}_{pv}\dot{P}\\
-        %         \text{s.t.} \quad & \M{S}_{v_i}\M{M}_{v_i}\dot{P} < \M{S}_{v_i}B_{v_i},\\
-        %         &\M{S}_{a_i}\M{M}_{a_i} \begin{bmatrix} \M{D} & \M{0} \\ \M{0} & \M{D}\end{bmatrix} \dot{P} < \M{S}_{a_i} \left(B_{a_i} + \dfrac{\M{M}_{a_i}}{T}\T{\begin{bmatrix} \dot{x}_0, 0, \dots \dot{y}_0, 0, \dots\end{bmatrix}}\right),\\
-        %         &-\hat{\M{U}}_{c_j}\M{M}_{pv}\dot{P}\leq - d + \hat{\M{U}}_{c_j}\left(-(P_{c_j}-P_0)+\frac{1}{2}T\dot{P}_0\right).\\
-        %     \end{align*}
-        % \end{textblock*}
-        % \begin{textblock*}{12cm}(5cm,4.6cm)
-        %     \centering
-        %     \resizebox{9cm}{!}{\input{schema/mpc.tex}}
-        % \end{textblock*}
-    % }
-    % \only<4>{
-    %     \begin{textblock*}{6cm}(7cm, 2.5cm)
-    %         \centering
-    %         \movie[poster, showcontrols, height=5.65cm, width=8cm]{}{imgs/global_opt.mp4}
-    %     \end{textblock*}
-    % }
-    % \only<5>{
-    %     \begin{textblock*}{6cm}(6.8cm,3cm)
-    %         \includegraphics[height=4cm]{imgs/prodmp_ineff_40.pdf}
-    %     \end{textblock*}
-    % }
 \end{frame}
 
 \section{Section 2}
@@ -1078,11 +1042,11 @@
     \only<1>{
         \begin{textblock*}{6cm}(6cm, 1cm)
             \centering
-            \movie[poster, showcontrols, height=4cm, width=6cm]{}{imgs/local_not_opt.mp4}
+            \movie[loop, showcontrols, height=4cm, width=6cm]{\includegraphics[width=6cm,height=4cm]{imgs/thumb/local_not_opt.png}}{imgs/local_not_opt.mp4}
         \end{textblock*}
         \begin{textblock*}{6cm}(10cm, 3.9cm)
             \centering
-            \movie[poster, showcontrols, height=4.45cm, width=6.3cm]{}{imgs/global_opt.mp4}
+            \movie[loop, showcontrols, height=4.45cm, width=6.3cm]{\includegraphics[width=6.3cm,height=4.45cm]{imgs/thumb/global_opt.png}}{imgs/global_opt.mp4}
         \end{textblock*}
     }
     \only<2-4>{
@@ -1232,7 +1196,7 @@
     \only<7>{
         \begin{textblock*}{6cm}(10cm, 4.6cm)
             \centering
-            \movie[poster, showcontrols, height=4cm, width=5.65cm]{}{imgs/casc_example.mp4}
+            \movie[loop, showcontrols, height=4cm, width=5.65cm]{\includegraphics[width=5.65cm,height=4cm]{imgs/thumb/casc_example.png}}{imgs/casc_example.mp4}
         \end{textblock*}
     }
 \end{frame}
@@ -1320,12 +1284,12 @@
     \end{itemize}
     \only<-1>{
         \begin{textblock*}{10cm}(8cm,2cm)
-            \movie[poster, showcontrols, height=4.3cm, width=5cm]{}{imgs/primitive.mp4}
+            \movie[loop, showcontrols, height=4.3cm, width=5cm]{\includegraphics[width=5cm,height=4.3cm]{imgs/thumb/primitive.png}}{imgs/primitive.mp4}
         \end{textblock*}
     }
     \only<2->{
         \begin{textblock*}{10cm}(8cm,2cm)
-           \movie[poster, showcontrols, height=2cm, width=2.8cm]{}{imgs/primitive.mp4}
+           \movie[loop, showcontrols, height=2cm, width=2.8cm]{\includegraphics[width=2.8cm,height=2cm]{imgs/thumb/primitive.png}}{imgs/primitive.mp4}
         \end{textblock*}
     }
     \only<2->{
@@ -1491,25 +1455,25 @@
             \centering
             MPC\\
             \vspace{4mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_ineff.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/mpc_ineff.png}}{imgs/mpc_ineff.mp4}
             \vspace{2mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_171.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/mpc_171.png}}{imgs/mpc_171.mp4}
         \end{textblock*}
         \begin{textblock*}{6cm}(5.6cm, 1.8cm)
             \centering
             ProDMP\\
             \vspace{4mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_eff.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_eff.png}}{imgs/prodmp_eff.mp4}
             \vspace{2mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_171.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_171.png}}{imgs/prodmp_171.mp4}
         \end{textblock*}
         \begin{textblock*}{6cm}(10.7cm, 1.8cm)
             \centering
             ProDMP-MPC\\
             \vspace{4mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_mpc_eff.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_mpc_eff.png}}{imgs/prodmp_mpc_eff.mp4}
             \vspace{2mm}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_mpc_171.mp4}
+            \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_mpc_171.png}}{imgs/prodmp_mpc_171.mp4}
         \end{textblock*}
     }
     % \only<3>{
@@ -1517,25 +1481,25 @@
     %         \centering
     %         MPC\\
     %         \vspace{4mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_941.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/mpc_941.png}}{imgs/mpc_941.mp4}
     %         \vspace{2mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_952.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/mpc_952.png}}{imgs/mpc_952.mp4}
     %     \end{textblock*}
     %     \begin{textblock*}{6cm}(5.6cm, 1.8cm)
     %         \centering
     %         ProDMP\\
     %         \vspace{4mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_941.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_941.png}}{imgs/prodmp_941.mp4}
     %         \vspace{2mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_952.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_952.png}}{imgs/prodmp_952.mp4}
     %     \end{textblock*}
     %     \begin{textblock*}{6cm}(10.7cm, 1.8cm)
     %         \centering
     %         ProDMP-MPC\\
     %         \vspace{4mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_mpc_941.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_mpc_941.png}}{imgs/prodmp_mpc_941.mp4}
     %         \vspace{2mm}
-    %         \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_mpc_952.mp4}
+    %         \movie[loop, showcontrols, height=2.5cm, width=5cm]{\includegraphics[width=5cm,height=2.5cm]{imgs/thumb/prodmp_mpc_952.png}}{imgs/prodmp_mpc_952.mp4}
     %     \end{textblock*}
     % }
 \end{frame}
@@ -2185,16 +2149,16 @@
         {\Fontsmaller ProDMP MPC}
     \end{textblock*}
     \begin{textblock*}{18cm}(2.3cm, 1.2cm)
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_26.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_20.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_26.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_39.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/mpc_orca_26.png}}{imgs/mpc_orca_26.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/mpc_orca_gca_20.png}}{imgs/mpc_orca_gca_20.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/mpc_orca_gca_26.png}}{imgs/mpc_orca_gca_26.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/mpc_orca_gca_39.png}}{imgs/mpc_orca_gca_39.mp4}
     \end{textblock*}
     \begin{textblock*}{18cm}(2.3cm, 5cm)
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_26.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_20.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_26.mp4}
-        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_39.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/prodmp_mpc_orca_26.png}}{imgs/prodmp_mpc_orca_26.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/prodmp_mpc_orca_gca_20.png}}{imgs/prodmp_mpc_orca_gca_20.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/prodmp_mpc_orca_gca_26.png}}{imgs/prodmp_mpc_orca_gca_26.mp4}
+        \movie[loop, showcontrols, height=3.6cm, width=3.44cm]{\includegraphics[width=3.44cm,height=3.6cm]{imgs/thumb/prodmp_mpc_orca_gca_39.png}}{imgs/prodmp_mpc_orca_gca_39.mp4}
     \end{textblock*}
 \end{frame}
 
