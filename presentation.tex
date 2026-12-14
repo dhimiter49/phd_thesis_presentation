@@ -2106,7 +2106,7 @@
 
 \begin{frame}[label={trpl_prodmp}]
 \frametitle{A4: Parameters}
-    \begin{textblock*}{4cm}(3cm,2cm)
+    \begin{textblock*}{4cm}(1cm,2cm)
         discount $\gamma= 0.99$ \\
         trace decay $\lambda= 0.95$ \\
         mean TR threshold $\delta_\mu =0.1$\\
@@ -2115,18 +2115,18 @@
         TR metric $W2$\\
         $\dots$
     \end{textblock*}
-    \begin{textblock*}{4cm}(6cm,2cm)
+    \begin{textblock*}{4cm}(5.5cm,2cm)
         learnig rate $\eta = 0.0005$\\
         batch $B = 131k$\\
-        hidden layers $\V{h} = {64, 64}$\\
+        hidden layers $\V{h} = \{64, 64\}$\\
         steps $1K$\\
         num minbatch $32$\\
         epochs $10$\\
         init $orthongonal$\\
-        activation $tanh$
+        activation $tanh$\\
         $\dots$
     \end{textblock*}
-    \begin{textblock*}{4cm}(9cm,2cm)
+    \begin{textblock*}{4cm}(10cm,2cm)
         num basis $n_b = 4$ \\
         weight coefficient $32$ (MPC), $4$ (Velocity) \\
         weight goal $1$\\
@@ -2243,9 +2243,9 @@
 \end{frame}
 
 \begin{frame}[label={results}]
-\frametitle{A6: Results - Heterogeneous Crowd, Tuned Policies}
+\frametitle{A6: Results - Heterogeneous Crowd, New Policies}
     \begin{textblock*}{10cm}(1.5cm,2cm)
-        % \resizebox{14cm}{!}{\input{graphs/plot_prodmp_orca_gca_hom.pgf}}
+        \resizebox{14cm}{!}{\input{graphs/plot_prodmp_inhom_snd_new.pgf}}
     \end{textblock*}
 \end{frame}
 
@@ -2253,10 +2253,11 @@
 \frametitle{A7: Code}
 \begin{itemize}
     \item MPC for navigation \href{https://github.com/dhimiter49/mpc_crowd_nav}{link}\\
-    \item Environment ($fancy\_gym$, $gym$, $gymnasium$, $stablebaselines3$)\href{https://github.com/dhimiter49/fancy_gym_crowd}{link}\\
+    \item Environment ($fancy\_gym$, $gym$, $gymnasium$, $stablebaselines3$) \href{https://github.com/dhimiter49/fancy_gym_crowd}{link}\\
     \item Gym-collision-avoidance \href{https://github.com/dhimiter49/gym-collision-avoidance}{link}\\
     \item Results \href{https://github.com/dhimiter49/phd_results}{link}\\
     \item Stable-Baselines3 for navigation \href{https://github.com/dhimiter49/sbl_nav}{link}
+    \item Conditioned ProDMP \href{https://github.com/dhimiter49/MP_PyTorch_cond/tree/cond_mp}{link}
 \end{itemize}
 \end{frame}
 
