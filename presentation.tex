@@ -176,7 +176,7 @@
 \newcommand\Fontssmaller{\fontsize{7}{4}\selectfont}
 \newcommand\Fontviiii{\fontsize{12}{12}\selectfont}
 \newcommand\Fontbig{\fontsize{30}{4}\selectfont}
-\newcommand\Fontsmall{\fontsize{5}{4}\selectfont}
+\newcommand\Fontsmall{\fontsize{5}{6.8}\selectfont} % caption text, half the normal line spacing
 %table of contents
 
 % Natural sizes for percentage-based trims, defined once (frames re-execute per overlay)
@@ -2178,24 +2178,68 @@
 
 \begin{frame}[label={results}]
 \frametitle{A6: Results - ORCA Crowd with GCA spawn}
-    \begin{textblock*}{10cm}(1.5cm,2cm)
-        \begin{textblock*}{18cm}(2cm, 1.8cm)
-            \centering
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_ineff.mp4}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/mpc_171.mp4}
-        \end{textblock*}
-        \begin{textblock*}{18cm}(2cm, 3.8cm)
-            \centering
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_eff.mp4}
-            \movie[poster, showcontrols, height=2.5cm, width=5cm]{}{imgs/prodmp_171.mp4}
-        \end{textblock*}
+    \begin{textblock*}{18cm}(0.4cm, 2.9cm)
+        {\Fontsmaller MPC}
+    \end{textblock*}
+    \begin{textblock*}{18cm}(0.2cm, 7.1cm)
+        {\Fontsmaller ProDMP MPC}
+    \end{textblock*}
+    \begin{textblock*}{18cm}(2.3cm, 1.2cm)
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_26.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_20.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_26.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/mpc_orca_gca_39.mp4}
+    \end{textblock*}
+    \begin{textblock*}{18cm}(2.3cm, 5cm)
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_26.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_20.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_26.mp4}
+        \movie[poster, showcontrols, height=3.6cm, width=3.44cm]{}{imgs/prodmp_mpc_orca_gca_39.mp4}
+    \end{textblock*}
 \end{frame}
 
+
 \begin{frame}[label={results}]
-\frametitle{A6: Results - Homogeneous Crowd with GCA spawn}
+\frametitle{A6: Qualitative Results - Heterogeneous Crowd}
     \begin{textblock*}{10cm}(1.5cm,2cm)
         \resizebox{14cm}{!}{\input{graphs/plot_prodmp_orca_gca_hom.pgf}}
     \end{textblock*}
+\end{frame}
+
+\begin{frame}[label={results}]
+\frametitle{A6: Qualitative Results - Heterogeneous Crowd}
+    \only<1>{
+        \begin{textblock*}{6cm}(1cm, 1.2cm)
+            \includegraphics[height=6cm]{imgs/combo_1_2.png}
+        \end{textblock*}
+        \begin{textblock*}{6cm}(1cm, 7.2cm)
+            {\Fontsmall MPC-HS-relax (yellow) crashes into ProDMP-MPC-HS-Prox-Relax-GCA (green) after ORCA (cyan) passes too close; ORCA collides as well afterwards. Other methods reach the goal, but the trajectories of GA3C-CADRL (orange) and ProDMP-MPC-HS-Prox-Relax (purple) are rather inefficient.\par}
+        \end{textblock*}
+
+        \begin{textblock*}{6cm}(9cm, 1.2cm)
+            \includegraphics[height=5.8cm]{imgs/combo_1_3.png}
+        \end{textblock*}
+        \begin{textblock*}{6cm}(9cm, 7.2cm)
+            {\Fontsmall GA3C-CADRL (orange) crashes with a static MPC-HS-uncert (blue) after MPC-HS-relax (yellow) passes too close. ProDMP-MPC-HS-Prox-Relax (purple) stalls correctly to let ProDMP-MPC-HS-Prox-Relax-GCA (green) pass. MPC-HS-relax (yellow) is rather aggressive when passing GA3C-CADRL.\par}
+        \end{textblock*}
+    }
+
+    \only<2>{
+        \begin{textblock*}{6cm}(1cm, 1.2cm)
+            \includegraphics[height=6cm]{imgs/combo_1_4.png}
+        \end{textblock*}
+        \begin{textblock*}{6cm}(1cm, 7.2cm)
+            {\Fontsmall GA3C-CADRL (orange) and MPC-HS-relax (yellow) fail to pass each other after pressure from ORCA (cyan). ProDMP-MPC-HS-Prox-Relax (purple) is rather inefficient in passing MPC-HS-uncert (blue).\par}
+        \end{textblock*}
+        \begin{textblock*}{6cm}(9cm, 1.2cm)
+            \includegraphics[height=6cm]{imgs/combo_1_6.png}
+        \end{textblock*}
+        \begin{textblock*}{6cm}(9cm, 7.2cm)
+            {\Fontsmall GA3C-CADRL (orange) and ProDMP-MPC-HS-Prox-Relax-GCA (green) fail to collaborate after pressure from ORCA (cyan). The other agents interact well.\par}
+        \end{textblock*}
+    }
+
+    % Examples of the heterogeneous crowd. The colors match the following policies: GA3C-CADRL (orange), MPC-HS-uncert (blue), ProDMP-MPC-HS-Prox-Relax-GCA (green), ProDMP-MPC-HS-Prox-Relax (purple), MPC-HS-relax (yellow) and ORCA (cyan).
 \end{frame}
 
 \begin{frame}[label={results}]
